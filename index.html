@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>In2 Fitness and Studio — Virar West</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES & RESET
+    ============================================================ */
+    :root {
+      --black:        #080808;
+      --dark:         #111111;
+      --dark-mid:     #1a1a1a;
+      --dark-card:    #161616;
+      --grey:         #2a2a2a;
+      --grey-light:   #3d3d3d;
+      --text-muted:   #888888;
+      --white:        #f5f5f5;
+      --white-dim:    rgba(245,245,245,0.75);
+      --neon:         #b5f23a;        /* electric lime-green */
+      --neon-glow:    rgba(181,242,58,0.25);
+      --red:          #ff3b3b;
+      --red-glow:     rgba(255,59,59,0.25);
+      --font-head:    'Montserrat', sans-serif;
+      --font-body:    'Poppins', sans-serif;
+      --radius:       12px;
+      --radius-lg:    20px;
+      --transition:   0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    img { max-width: 100%; display: block; }
+    a  { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ============================================================
+       LOADING SCREEN
+    ============================================================ */
+    #loader {
+      position: fixed; inset: 0;
+      background: var(--black);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+
+    .loader-logo {
+      font-family: var(--font-head);
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: var(--white);
+    }
+    .loader-logo span { color: var(--neon); }
+
+    .loader-bar-wrap {
+      width: 200px; height: 3px;
+      background: var(--grey);
+      border-radius: 99px;
+      margin-top: 24px;
+      overflow: hidden;
+    }
+    .loader-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--neon), #78e000);
+      border-radius: 99px;
+      animation: loadProgress 1.8s ease forwards;
+    }
+    @keyframes loadProgress {
+      0%   { width: 0%; }
+      60%  { width: 80%; }
+      100% { width: 100%; }
+    }
+
+    /* ============================================================
+       SCROLL ANIMATIONS — reveal utility
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .reveal-left  { opacity: 0; transform: translateX(-50px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-right { opacity: 0; transform: translateX(50px);  transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ============================================================
+       SHARED LAYOUT HELPERS
+    ============================================================ */
+    .container {
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    section { padding: 100px 0; }
+
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+    }
+    .section-title span { color: var(--neon); }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      line-height: 1.8;
+      margin-top: 14px;
+    }
+
+    .section-header { margin-bottom: 60px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-subtitle { margin-inline: auto; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 6px;
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+    .btn-primary {
+      background: var(--neon);
+      color: var(--black);
+    }
+    .btn-primary:hover {
+      background: #c8ff42;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--neon-glow);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.3);
+    }
+    .btn-outline:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(8,8,8,0.95);
+      backdrop-filter: blur(16px);
+      padding: 12px 0;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo .in2 { color: var(--neon); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      position: relative;
+      transition: color 0.25s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--neon);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta { margin-left: 8px; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Mobile nav drawer */
+    .nav-drawer {
+      display: none;
+      flex-direction: column;
+      position: fixed;
+      top: 0; right: -100%;
+      width: min(320px, 85vw);
+      height: 100vh;
+      background: var(--dark);
+      padding: 80px 32px 32px;
+      gap: 28px;
+      transition: right 0.4s cubic-bezier(0.4,0,0.2,1);
+      z-index: 999;
+      border-left: 1px solid var(--grey);
+    }
+    .nav-drawer.open { right: 0; }
+    .nav-drawer a {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      border-bottom: 1px solid var(--grey);
+      padding-bottom: 18px;
+      transition: color 0.25s;
+    }
+    .nav-drawer a:hover { color: var(--neon); }
+
+    .drawer-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 998;
+      backdrop-filter: blur(4px);
+    }
+    .drawer-overlay.open { display: block; }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    /* Animated gradient background */
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 70% 40%, rgba(181,242,58,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 20% 60%, rgba(255,59,59,0.05) 0%, transparent 60%),
+        linear-gradient(160deg, #0a0a0a 0%, #111 50%, #0d0d0d 100%);
+      animation: heroBgShift 8s ease-in-out infinite alternate;
+    }
+    @keyframes heroBgShift {
+      0%   { filter: brightness(1); }
+      100% { filter: brightness(1.08); }
+    }
+
+    /* Grid overlay texture */
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(181,242,58,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(181,242,58,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    }
+
+    /* Unsplash gym image on right */
+    .hero-img-wrap {
+      position: absolute;
+      right: 0; top: 0;
+      width: 55%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .hero-img-wrap::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, var(--black) 5%, rgba(8,8,8,0.6) 40%, rgba(8,8,8,0.15) 100%);
+      z-index: 1;
+    }
+    .hero-img-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(8,8,8,0.4) 0%, transparent 30%, rgba(8,8,8,0.5) 100%);
+      z-index: 1;
+    }
+    .hero-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      animation: heroImgZoom 12s ease-in-out infinite alternate;
+    }
+    @keyframes heroImgZoom {
+      0%   { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 700px;
+      padding: 120px 0 80px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border: 1px solid rgba(181,242,58,0.35);
+      border-radius: 99px;
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 28px;
+      backdrop-filter: blur(6px);
+      background: rgba(181,242,58,0.06);
+      animation: fadeInDown 0.8s ease forwards;
+    }
+    .hero-badge i { font-size: 0.75rem; }
+
+    .hero-heading {
+      font-family: var(--font-head);
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -2px;
+      color: var(--white);
+      animation: fadeInUp 0.9s 0.15s ease both;
+    }
+    .hero-heading .highlight {
+      display: block;
+      color: var(--neon);
+      -webkit-text-stroke: 0px;
+      text-shadow: 0 0 60px rgba(181,242,58,0.5);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--white-dim);
+      margin-top: 20px;
+      max-width: 480px;
+      line-height: 1.7;
+      animation: fadeInUp 0.9s 0.3s ease both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+      animation: fadeInUp 0.9s 0.45s ease both;
+    }
+
+    /* Stats bar */
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      animation: fadeInUp 0.9s 0.6s ease both;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--neon);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-indicator span {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .scroll-indicator i { color: var(--neon); font-size: 1rem; }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%        { transform: translateX(-50%) translateY(8px); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    #about {
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+    #about::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(181,242,58,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-img-stack {
+      position: relative;
+      height: 520px;
+    }
+    .about-img-main {
+      width: 85%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      position: absolute;
+      top: 0; right: 0;
+    }
+    .about-img-accent {
+      width: 55%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      position: absolute;
+      bottom: 0; left: 0;
+      border: 4px solid var(--dark);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .about-badge {
+      position: absolute;
+      top: 24px; left: -16px;
+      background: var(--neon);
+      color: var(--black);
+      font-family: var(--font-head);
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 10px 18px;
+      border-radius: 8px;
+      letter-spacing: 1px;
+      box-shadow: 0 8px 24px var(--neon-glow);
+      z-index: 2;
+    }
+    .about-badge span { display: block; font-size: 1.5rem; font-weight: 900; line-height: 1; }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .about-feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: var(--dark-mid);
+      border-radius: var(--radius);
+      border: 1px solid var(--grey);
+      transition: var(--transition);
+    }
+    .about-feat:hover {
+      border-color: var(--neon);
+      background: rgba(181,242,58,0.04);
+      transform: translateY(-3px);
+    }
+    .about-feat-icon {
+      width: 36px; height: 36px;
+      background: var(--neon-glow);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--neon);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .about-feat-text strong {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+    .about-feat-text p {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       SERVICES SECTION
+    ============================================================ */
+    #services {
+      background: var(--black);
+      position: relative;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--dark-card);
+      border: 1px solid var(--grey);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: var(--transition);
+      group: true;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(181,242,58,0.06) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .service-card:hover {
+      border-color: var(--neon);
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(181,242,58,0.1);
+    }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon-wrap {
+      width: 64px; height: 64px;
+      background: var(--grey);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      color: var(--neon);
+      margin-bottom: 24px;
+      transition: var(--transition);
+      position: relative;
+    }
+    .service-card:hover .service-icon-wrap {
+      background: var(--neon);
+      color: var(--black);
+      box-shadow: 0 8px 30px var(--neon-glow);
+    }
+
+    .service-num {
+      position: absolute;
+      top: 20px; right: 20px;
+      font-family: var(--font-head);
+      font-size: 3rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.03);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .service-title {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .service-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .service-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--neon);
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 20px;
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: var(--transition);
+    }
+    .service-card:hover .service-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ============================================================
+       WHY CHOOSE US
+    ============================================================ */
+    #why {
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+    #why::after {
+      content: '';
+      position: absolute;
+      bottom: -300px; left: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(181,242,58,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .why-img-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      height: 560px;
+    }
+    .why-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .why-img-wrap:hover img { transform: scale(1.04); }
+    .why-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(8,8,8,0.8) 100%);
+    }
+    .why-exp-badge {
+      position: absolute;
+      bottom: 28px; left: 28px;
+      background: rgba(8,8,8,0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(181,242,58,0.3);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      color: var(--white);
+      font-family: var(--font-head);
+    }
+    .why-exp-badge .big-num {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--neon);
+      line-height: 1;
+    }
+    .why-exp-badge p { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+    .why-features { display: flex; flex-direction: column; gap: 16px; }
+
+    .why-feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 20px 24px;
+      background: var(--dark-mid);
+      border: 1px solid var(--grey);
+      border-radius: var(--radius);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .why-feat::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--neon);
+      transform: scaleY(0);
+      transition: transform 0.35s ease;
+    }
+    .why-feat:hover {
+      border-color: var(--neon);
+      transform: translateX(6px);
+      background: rgba(181,242,58,0.03);
+    }
+    .why-feat:hover::before { transform: scaleY(1); }
+
+    .why-feat-icon {
+      width: 44px; height: 44px;
+      background: var(--neon-glow);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--neon);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .why-feat-text strong {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .why-feat-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    #testimonials {
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testi-slider-wrap { position: relative; }
+
+    .testi-track {
+      display: flex;
+      gap: 24px;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .testi-card {
+      min-width: calc(33.333% - 16px);
+      background: var(--dark-card);
+      border: 1px solid var(--grey);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      flex-shrink: 0;
+      position: relative;
+      transition: var(--transition);
+    }
+    .testi-card:hover {
+      border-color: rgba(181,242,58,0.4);
+      box-shadow: 0 16px 40px rgba(181,242,58,0.08);
+    }
+
+    .testi-quote-icon {
+      font-size: 2.5rem;
+      color: var(--neon);
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .testi-stars {
+      display: flex;
+      gap: 3px;
+      color: #fbbf24;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .testi-text {
+      font-size: 0.9rem;
+      color: var(--white-dim);
+      line-height: 1.75;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testi-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--grey);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--neon);
+      flex-shrink: 0;
+    }
+    .testi-name {
+      font-family: var(--font-head);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .testi-source {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .testi-source i { color: #4285F4; }
+
+    .testi-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 40px;
+    }
+    .testi-btn {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid var(--grey);
+      background: var(--dark-card);
+      color: var(--white);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .testi-btn:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+      box-shadow: 0 4px 20px var(--neon-glow);
+    }
+
+    .testi-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .testi-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--grey);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .testi-dot.active {
+      background: var(--neon);
+      box-shadow: 0 0 10px var(--neon-glow);
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* ============================================================
+       GALLERY
+    ============================================================ */
+    #gallery {
+      background: var(--dark);
+      padding-bottom: 120px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 240px 240px;
+      gap: 16px;
+    }
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item:nth-child(1) {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .gallery-item:nth-child(3) { grid-column: span 1; }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(8,8,8,0.7) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex; align-items: flex-end;
+      padding: 20px;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-label {
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--neon);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       MEMBERSHIP / PRICING
+    ============================================================ */
+    #membership {
+      background: var(--black);
+      position: relative;
+    }
+    #membership::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--neon), transparent);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .price-card {
+      background: var(--dark-card);
+      border: 1px solid var(--grey);
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .price-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    }
+    .price-card.featured {
+      border-color: var(--neon);
+      background: linear-gradient(160deg, rgba(181,242,58,0.06) 0%, var(--dark-card) 50%);
+      box-shadow: 0 16px 50px rgba(181,242,58,0.12);
+    }
+    .price-card.featured:hover {
+      box-shadow: 0 28px 70px rgba(181,242,58,0.2);
+    }
+
+    .price-popular-badge {
+      position: absolute;
+      top: 20px; right: -28px;
+      background: var(--neon);
+      color: var(--black);
+      font-family: var(--font-head);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 40px;
+      transform: rotate(45deg);
+    }
+
+    .price-plan {
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .price-amount {
+      font-family: var(--font-head);
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .price-currency {
+      font-size: 1.4rem;
+      color: var(--neon);
+      vertical-align: top;
+      margin-top: 8px;
+      display: inline-block;
+    }
+    .price-num {
+      font-size: 3.5rem;
+      color: var(--white);
+    }
+    .price-period {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .price-save {
+      display: inline-block;
+      background: var(--neon-glow);
+      color: var(--neon);
+      font-family: var(--font-head);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      border: 1px solid rgba(181,242,58,0.3);
+      margin-bottom: 24px;
+    }
+
+    .price-divider {
+      height: 1px;
+      background: var(--grey);
+      margin: 24px 0;
+    }
+
+    .price-features { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .price-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--white-dim);
+    }
+    .price-feature i {
+      color: var(--neon);
+      font-size: 0.8rem;
+      width: 16px;
+    }
+    .price-feature.no i { color: var(--text-muted); }
+    .price-feature.no span { color: var(--text-muted); }
+
+    .price-btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    #contact {
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute;
+      top: -150px; right: -150px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(181,242,58,0.04) 0%, transparent 70%);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 32px; }
+
+    .contact-info-block {}
+    .contact-info-block h3 {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-info-block h3 i {
+      color: var(--neon);
+      font-size: 0.9rem;
+      width: 20px;
+    }
+    .contact-info-block p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      padding-left: 30px;
+    }
+    .contact-info-block a { color: var(--text-muted); transition: color 0.25s; }
+    .contact-info-block a:hover { color: var(--neon); }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      padding-left: 30px;
+    }
+    .social-link {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--grey);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white);
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      background: var(--neon);
+      color: var(--black);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px var(--neon-glow);
+    }
+
+    .map-embed {
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 200px;
+      border: 1px solid var(--grey);
+      background: var(--grey);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .map-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Contact Form */
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label {
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--dark-mid);
+      border: 1px solid var(--grey);
+      border-radius: 8px;
+      padding: 13px 16px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.25s;
+      resize: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--grey-light); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--neon); }
+    .form-group select option { background: var(--dark); }
+
+    .form-success {
+      display: none;
+      padding: 16px;
+      background: rgba(181,242,58,0.08);
+      border: 1px solid rgba(181,242,58,0.3);
+      border-radius: 8px;
+      color: var(--neon);
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    #footer {
+      background: #050505;
+      border-top: 1px solid var(--grey);
+      padding: 60px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand .nav-logo { font-size: 1.6rem; margin-bottom: 16px; display: block; }
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      max-width: 280px;
+    }
+    .footer-socials { display: flex; gap: 10px; }
+
+    .footer-col h4 {
+      font-family: var(--font-head);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: color 0.25s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .footer-col ul li a::before {
+      content: '';
+      width: 4px; height: 4px;
+      background: var(--neon);
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-col ul li a:hover::before { opacity: 1; }
+
+    .footer-bottom {
+      border-top: 1px solid var(--grey);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .footer-copy span { color: var(--neon); }
+    .footer-fitness-quote {
+      font-family: var(--font-head);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--grey-light);
+    }
+
+    /* ============================================================
+       FLOATING BUTTONS (WhatsApp + Scroll-to-top)
+    ============================================================ */
+    .fab-container {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 800;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .fab-wa {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.35);
+      animation: pulse-wa 2.5s ease-in-out infinite;
+      transition: transform 0.25s;
+    }
+    .fab-wa:hover { transform: scale(1.1); }
+    @keyframes pulse-wa {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.35); }
+      50%       { box-shadow: 0 6px 40px rgba(37,211,102,0.6); }
+    }
+
+    #scrollTop {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--dark-mid);
+      border: 1.5px solid var(--grey);
+      color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    #scrollTop.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #scrollTop:hover {
+      border-color: var(--neon);
+      color: var(--neon);
+      background: var(--dark);
+    }
+
+    /* ============================================================
+       RESPONSIVE — TABLET & MOBILE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .about-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+      .gallery-item:nth-child(1) { grid-column: span 2; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .why-img-wrap { height: 400px; }
+      .about-img-stack { height: 380px; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 72px 0; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .nav-drawer { display: flex; }
+
+      .hero-img-wrap { width: 100%; opacity: 0.25; }
+      .hero-heading { font-size: clamp(2.4rem, 8vw, 3.5rem); letter-spacing: -1px; }
+      .hero-stats { gap: 28px; }
+
+      .services-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
+      .testi-card { min-width: 85vw; }
+
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 180px 180px 180px; }
+      .gallery-item:nth-child(1) { grid-column: span 2; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      .form-row { grid-template-columns: 1fr; }
+      .about-features { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-btns { flex-direction: column; }
+      .hero-btns .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       LOADING SCREEN
+  ============================================================ -->
+  <div id="loader">
+    <div class="loader-logo"><span class="in2">In2</span> Fitness</div>
+    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-logo"><span class="in2">In2</span> Fitness &amp; Studio</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#membership" class="btn btn-primary nav-cta">Join Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <nav class="nav-drawer" id="navDrawer">
+    <a href="#about"        onclick="closeDrawer()">About</a>
+    <a href="#services"     onclick="closeDrawer()">Services</a>
+    <a href="#why"          onclick="closeDrawer()">Why Us</a>
+    <a href="#testimonials" onclick="closeDrawer()">Reviews</a>
+    <a href="#gallery"      onclick="closeDrawer()">Gallery</a>
+    <a href="#membership"   onclick="closeDrawer()">Membership</a>
+    <a href="#contact"      onclick="closeDrawer()">Contact</a>
+    <a href="#membership" class="btn btn-primary" onclick="closeDrawer()" style="justify-content:center;margin-top:8px;">Join Now</a>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+
+    <!-- Background gym image -->
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400&q=80" alt="In2 Fitness Gym Floor" />
+    </div>
+
+    <div class="container">
+      <div class="hero-content">
+        <!-- Badge -->
+        <div class="hero-badge"><i class="fa-solid fa-bolt"></i> Premium Gym · Virar West</div>
+
+        <!-- Heading -->
+        <h1 class="hero-heading">
+          Transform Your Body.
+          <span class="highlight">Transform Your Life.</span>
+        </h1>
+
+        <!-- Sub -->
+        <p class="hero-sub">Premium Fitness Experience in Virar — state-of-the-art equipment, certified trainers, and an atmosphere built for champions.</p>
+
+        <!-- CTAs -->
+        <div class="hero-btns">
+          <a href="#membership" class="btn btn-primary"><i class="fa-solid fa-dumbbell"></i> Join Now</a>
+          <a href="#contact"    class="btn btn-outline"><i class="fa-solid fa-gift"></i> Free Trial</a>
+        </div>
+
+        <!-- Stats -->
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num" data-count="500">0+</div>
+            <div class="stat-label">Active Members</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">Top</div>
+            <div class="stat-label">Equipment</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">Expert</div>
+            <div class="stat-label">Certified Trainers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">5<span style="color:var(--white);font-size:1.4rem;">★</span></div>
+            <div class="stat-label">Google Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT SECTION
+  ============================================================ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Images -->
+        <div class="about-img-stack reveal-left">
+          <img class="about-img-main" src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=80" alt="Modern Gym Interior" />
+          <img class="about-img-accent" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80" alt="Gym Equipment" />
+          <div class="about-badge"><span>No.1</span> Gym in Virar</div>
+        </div>
+
+        <!-- Text -->
+        <div class="reveal-right">
+          <div class="section-tag"><i class="fa-solid fa-circle-info"></i>&nbsp; About Us</div>
+          <h2 class="section-title">More Than Just a Gym — <span>A Lifestyle</span></h2>
+          <p class="section-subtitle">
+            In2 Fitness and Studio is one of the most spacious and modern gyms in Virar, offering high-quality fitness equipment, certified trainers, and a motivating atmosphere to help members achieve their fitness goals.
+          </p>
+
+          <div class="about-features">
+            <div class="about-feat">
+              <div class="about-feat-icon"><i class="fa-solid fa-expand"></i></div>
+              <div class="about-feat-text">
+                <strong>Spacious Floor</strong>
+                <p>Generous workout space for every exercise</p>
+              </div>
+            </div>
+            <div class="about-feat">
+              <div class="about-feat-icon"><i class="fa-solid fa-gears"></i></div>
+              <div class="about-feat-text">
+                <strong>Modern Equipment</strong>
+                <p>Latest fitness machines from top brands</p>
+              </div>
+            </div>
+            <div class="about-feat">
+              <div class="about-feat-icon"><i class="fa-solid fa-broom"></i></div>
+              <div class="about-feat-text">
+                <strong>Clean Environment</strong>
+                <p>Hygienic, sanitized facilities daily</p>
+              </div>
+            </div>
+            <div class="about-feat">
+              <div class="about-feat-icon"><i class="fa-solid fa-user-shield"></i></div>
+              <div class="about-feat-text">
+                <strong>Certified Trainers</strong>
+                <p>Expert guidance to maximise results</p>
+              </div>
+            </div>
+            <div class="about-feat">
+              <div class="about-feat-icon"><i class="fa-solid fa-face-smile-beam"></i></div>
+              <div class="about-feat-text">
+                <strong>Positive Ambience</strong>
+                <p>Energising atmosphere to keep you motivated</p>
+              </div>
+            </div>
+            <div class="about-feat">
+              <div class="about-feat-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="about-feat-text">
+                <strong>Prime Location</strong>
+                <p>Easily accessible in Virar West</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:36px;">
+            <a href="#services" class="btn btn-primary">Explore Services <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SERVICES SECTION
+  ============================================================ -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header center reveal">
+        <div class="section-tag"><i class="fa-solid fa-list"></i>&nbsp; What We Offer</div>
+        <h2 class="section-title">World-Class <span>Training Programs</span></h2>
+        <p class="section-subtitle">Everything you need under one roof — from strength to cardio, personal to group sessions.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Card 1 -->
+        <div class="service-card reveal" style="transition-delay:0.05s">
+          <span class="service-num">01</span>
+          <div class="service-icon-wrap"><i class="fa-solid fa-dumbbell"></i></div>
+          <h3 class="service-title">Strength Training</h3>
+          <p class="service-desc">Build muscle, increase power and transform your physique with our fully-equipped free weight and machine zones.</p>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-right"></i> Learn More</div>
+        </div>
+        <!-- Card 2 -->
+        <div class="service-card reveal" style="transition-delay:0.1s">
+          <span class="service-num">02</span>
+          <div class="service-icon-wrap"><i class="fa-solid fa-heart-pulse"></i></div>
+          <h3 class="service-title">Cardio Training</h3>
+          <p class="service-desc">Burn calories and boost endurance with our modern treadmills, cross-trainers, bikes and rowing machines.</p>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-right"></i> Learn More</div>
+        </div>
+        <!-- Card 3 -->
+        <div class="service-card reveal" style="transition-delay:0.15s">
+          <span class="service-num">03</span>
+          <div class="service-icon-wrap"><i class="fa-solid fa-fire-flame-curved"></i></div>
+          <h3 class="service-title">Weight Loss Programs</h3>
+          <p class="service-desc">Customised fat-loss plans combining nutrition guidance, HIIT workouts and cardio protocols for real results.</p>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-right"></i> Learn More</div>
+        </div>
+        <!-- Card 4 -->
+        <div class="service-card reveal" style="transition-delay:0.2s">
+          <span class="service-num">04</span>
+          <div class="service-icon-wrap"><i class="fa-solid fa-user-graduate"></i></div>
+          <h3 class="service-title">Personal Training</h3>
+          <p class="service-desc">One-on-one sessions with certified trainers who craft a plan exclusively for your body and goals.</p>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-right"></i> Learn More</div>
+        </div>
+        <!-- Card 5 -->
+        <div class="service-card reveal" style="transition-delay:0.25s">
+          <span class="service-num">05</span>
+          <div class="service-icon-wrap"><i class="fa-solid fa-person-running"></i></div>
+          <h3 class="service-title">Functional Training</h3>
+          <p class="service-desc">Improve real-world athleticism with movements that strengthen your core, balance and coordination.</p>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-right"></i> Learn More</div>
+        </div>
+        <!-- Card 6 -->
+        <div class="service-card reveal" style="transition-delay:0.3s">
+          <span class="service-num">06</span>
+          <div class="service-icon-wrap"><i class="fa-solid fa-people-group"></i></div>
+          <h3 class="service-title">Group Workout Sessions</h3>
+          <p class="service-desc">Energetic group classes in a motivating environment — train harder, sweat together, and have fun.</p>
+          <div class="service-arrow"><i class="fa-solid fa-arrow-right"></i> Learn More</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WHY CHOOSE US
+  ============================================================ -->
+  <section id="why">
+    <div class="container">
+      <div class="why-grid">
+        <!-- Image -->
+        <div class="why-img-wrap reveal-left">
+          <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=900&q=80" alt="Gym Training" />
+          <div class="why-img-overlay"></div>
+          <div class="why-exp-badge">
+            <div class="big-num">100%</div>
+            <p>Committed to your results</p>
+          </div>
+        </div>
+
+        <!-- Features -->
+        <div class="reveal-right">
+          <div class="section-tag"><i class="fa-solid fa-medal"></i>&nbsp; Why Choose Us</div>
+          <h2 class="section-title">The <span>In2 Advantage</span></h2>
+          <p class="section-subtitle" style="margin-bottom:36px;">We don't just offer a gym — we offer a complete fitness ecosystem that sets you up to win.</p>
+
+          <div class="why-features">
+            <div class="why-feat reveal" style="transition-delay:0.05s">
+              <div class="why-feat-icon"><i class="fa-solid fa-expand-arrows-alt"></i></div>
+              <div class="why-feat-text">
+                <strong>Spacious Gym Floor</strong>
+                <p>Plenty of space to move freely without feeling crowded — even during peak hours.</p>
+              </div>
+            </div>
+            <div class="why-feat reveal" style="transition-delay:0.1s">
+              <div class="why-feat-icon"><i class="fa-solid fa-robot"></i></div>
+              <div class="why-feat-text">
+                <strong>Latest Fitness Machines</strong>
+                <p>Premium, well-maintained equipment from industry-leading brands for every muscle group.</p>
+              </div>
+            </div>
+            <div class="why-feat reveal" style="transition-delay:0.15s">
+              <div class="why-feat-icon"><i class="fa-solid fa-certificate"></i></div>
+              <div class="why-feat-text">
+                <strong>Professional Certified Trainers</strong>
+                <p>Qualified coaches who guide, motivate and personalise your training journey.</p>
+              </div>
+            </div>
+            <div class="why-feat reveal" style="transition-delay:0.2s">
+              <div class="why-feat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <div class="why-feat-text">
+                <strong>Hygienic Environment</strong>
+                <p>Daily deep-cleaning protocols to ensure a safe and sanitised workout space.</p>
+              </div>
+            </div>
+            <div class="why-feat reveal" style="transition-delay:0.25s">
+              <div class="why-feat-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+              <div class="why-feat-text">
+                <strong>Supportive & Friendly Staff</strong>
+                <p>Our team is always ready to assist, encourage and guide you toward your best self.</p>
+              </div>
+            </div>
+            <div class="why-feat reveal" style="transition-delay:0.3s">
+              <div class="why-feat-icon"><i class="fa-solid fa-bolt"></i></div>
+              <div class="why-feat-text">
+                <strong>Great Workout Atmosphere</strong>
+                <p>Energising music, lighting and community vibes that push you to go the extra mile.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+  ============================================================ -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header center reveal">
+        <div class="section-tag"><i class="fa-solid fa-star"></i>&nbsp; Google Reviews</div>
+        <h2 class="section-title">What Our <span>Members Say</span></h2>
+        <p class="section-subtitle">Real stories from real people who chose In2 Fitness.</p>
+      </div>
+
+      <div class="testi-slider-wrap reveal">
+        <div class="testi-track" id="testiTrack">
+
+          <!-- Review 1 -->
+          <div class="testi-card">
+            <div class="testi-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+            <div class="testi-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testi-text">"I love it here! The equipment is top-notch and the space is super spacious. Never feel crowded even during rush hours. Definitely the best gym in Virar!"</p>
+            <div class="testi-author">
+              <div class="testi-avatar">VM</div>
+              <div>
+                <div class="testi-name">Victor Mike</div>
+                <div class="testi-source"><i class="fab fa-google"></i> Google Review</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="testi-card">
+            <div class="testi-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+            <div class="testi-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testi-text">"Well equipped gym, very spacious, neat and clean. Trainers are supportive and genuinely help you push your limits. Highly recommend!"</p>
+            <div class="testi-author">
+              <div class="testi-avatar">LS</div>
+              <div>
+                <div class="testi-name">Lynda Sudhakar</div>
+                <div class="testi-source"><i class="fab fa-google"></i> Google Review</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="testi-card">
+            <div class="testi-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+            <div class="testi-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testi-text">"Best gym in Virar with high quality equipment and certified trainers. The atmosphere is motivating and the staff is always helpful. Love this place!"</p>
+            <div class="testi-author">
+              <div class="testi-avatar">SS</div>
+              <div>
+                <div class="testi-name">Surve Surve</div>
+                <div class="testi-source"><i class="fab fa-google"></i> Google Review</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 4 -->
+          <div class="testi-card">
+            <div class="testi-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+            <div class="testi-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testi-text">"Great gym and nice environment. The vibe here is incredible — you just want to keep coming back. Top-notch facilities and very professional trainers."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">DB</div>
+              <div>
+                <div class="testi-name">Dipesh Bhoir</div>
+                <div class="testi-source"><i class="fab fa-google"></i> Google Review</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /testi-track -->
+
+        <!-- Controls -->
+        <div class="testi-controls">
+          <button class="testi-btn" id="testiPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="testi-btn" id="testiNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="testi-dots" id="testiDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GALLERY
+  ============================================================ -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-header center reveal">
+        <div class="section-tag"><i class="fa-solid fa-images"></i>&nbsp; Gallery</div>
+        <h2 class="section-title">Peek Inside <span>In2 Fitness</span></h2>
+        <p class="section-subtitle">A glimpse of our world-class facility and training spaces.</p>
+      </div>
+
+      <div class="gallery-grid reveal">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=80" alt="Gym Floor" />
+          <div class="gallery-overlay"><span class="gallery-label">Gym Floor</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700&q=80" alt="Equipment Zone" />
+          <div class="gallery-overlay"><span class="gallery-label">Equipment Zone</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=700&q=80" alt="Cardio Area" />
+          <div class="gallery-overlay"><span class="gallery-label">Cardio Area</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80" alt="Personal Training" />
+          <div class="gallery-overlay"><span class="gallery-label">Personal Training</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=700&q=80" alt="Weight Training" />
+          <div class="gallery-overlay"><span class="gallery-label">Weight Training</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=700&q=80" alt="Functional Training" />
+          <div class="gallery-overlay"><span class="gallery-label">Functional Zone</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MEMBERSHIP / PRICING
+  ============================================================ -->
+  <section id="membership">
+    <div class="container">
+      <div class="section-header center reveal">
+        <div class="section-tag"><i class="fa-solid fa-tag"></i>&nbsp; Membership Plans</div>
+        <h2 class="section-title">Invest in Your <span>Best Self</span></h2>
+        <p class="section-subtitle">Flexible plans designed to fit every lifestyle and fitness goal. No hidden fees, ever.</p>
+      </div>
+
+      <div class="pricing-grid">
+
+        <!-- Monthly -->
+        <div class="price-card reveal" style="transition-delay:0.05s">
+          <div class="price-plan">Monthly Plan</div>
+          <div class="price-amount">
+            <span class="price-currency">₹</span>
+            <span class="price-num">1,499</span>
+          </div>
+          <div class="price-period">per month</div>
+          <div class="price-divider"></div>
+          <ul class="price-features">
+            <li class="price-feature"><i class="fa-solid fa-check"></i><span>Full gym access</span></li>
+            <li class="price-feature"><i class="fa-solid fa-check"></i><span>All equipment included</span></li>
+            <li class="price-feature"><i class="fa-solid fa-check"></i><span>Locker room access</span></li>
+            <li class="price-feature"><i class="fa-solid fa-check"></i><span>Group fitness classes</span></li>
+            <li class="price-feature no"><i class="fa-solid fa-xmark"></i><span>Personal training sessions</span></li>
+            <li class="price-feature no"><i class="fa-solid fa-xmark"></i><span>Nutrition consultation</span></li>
+          </ul>
+          <a href="#contact" class="btn btn-outline price-btn">Get Started</a>
+        </div>
+
+        <!-- Quarterly — Featured -->
+        <div class="price-card featured reveal" style="transition-delay:0.1s">
+          <div class="price-popular-badge">Most Popular</div>
+          <div class="price-plan">Quarterly Plan</div>
+          <div class="price-amount">
+            <span class="price-currency">₹</span>
+            <span class="price-num">3,999</span>
+          </div>
+          <div class="price-period">per 3 months</div>
+          <div class="price-save">Save 11% vs Monthly</div>
+          <ul class="price-features">
+            <li class="price-feature"><i class="fa-solid fa-check"></i><span>Full gym access</span></li>
+            <li class="price-feature"><i class="fa-solid fa-check"></i><span>All equipment included</span></li>
+            <li class="price-feature"><i class="fa-solid fa-check"></i><span>Locker room access</span></li>
+            <li class="price-feature"><i class="fa-solid fa-check"></i><span>Group fitness classes</span></li>
+            <li class="price-feature"><i class="fa-solid fa-check"></i><span>2 personal training sessions</span></li>
+            <li class="price-feature no"><i class="fa-solid fa-xmark"></i><span>Nutrition consultation</span></li>
+          </ul>
+          <a href="#contact" class="btn btn-primary price-btn">Join Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Annual -->
+        <div class="price-card reveal" style="transition-delay:0.15s">
+          <div class="price-plan">Annual Plan</div>
+          <div class="price-amount">
+            <span class="price-currency">₹</span>
+            <span class="price-num">12,999</span>
+          </div>
+          <div class="price-period">per year</div>
+          <div class="price-save">Best Value — Save 28%</div>
+          <ul class="price-features">
+            <li class="price-feature"><i class="fa-solid fa-check"></i><span>Full gym access</span></li>
+            <li class="price-feature"><i class="fa-solid fa-check"></i><span>All equipment included</span></li>
+            <li class="price-feature"><i class="fa-solid fa-check"></i><span>Locker room access</span></li>
+            <li class="price-feature"><i class="fa-solid fa-check"></i><span>Group fitness classes</span></li>
+            <li class="price-feature"><i class="fa-solid fa-check"></i><span>6 personal training sessions</span></li>
+            <li class="price-feature"><i class="fa-solid fa-check"></i><span>Nutrition consultation</span></li>
+          </ul>
+          <a href="#contact" class="btn btn-outline price-btn">Get Started</a>
+        </div>
+
+      </div><!-- /pricing-grid -->
+
+      <!-- Free trial nudge -->
+      <p style="text-align:center;margin-top:40px;color:var(--text-muted);font-size:0.85rem;">
+        Not sure yet? <a href="#contact" style="color:var(--neon);font-weight:600;">Book a free trial session →</a>
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT SECTION
+  ============================================================ -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header center reveal">
+        <div class="section-tag"><i class="fa-solid fa-phone"></i>&nbsp; Get In Touch</div>
+        <h2 class="section-title">Start Your <span>Journey Today</span></h2>
+        <p class="section-subtitle">Have questions? Want to book a free trial? We'd love to hear from you.</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- Info -->
+        <div class="contact-info reveal-left">
+
+          <div class="contact-info-block">
+            <h3><i class="fa-solid fa-location-dot"></i> Address</h3>
+            <p>
+              In2 Fitness and Studio<br/>
+              Global City, Yazoo Park,<br/>
+              1st Floor, Global Arcade,<br/>
+              Opp. To Club One,<br/>
+              Virar West, Maharashtra 401303
+            </p>
+          </div>
+
+          <div class="contact-info-block">
+            <h3><i class="fa-solid fa-phone"></i> Phone</h3>
+            <p><a href="tel:+919XXXXXXXXX">+91 9X XXX XXXXX</a></p>
+          </div>
+
+          <div class="contact-info-block">
+            <h3><i class="fab fa-instagram"></i> Instagram</h3>
+            <p><a href="https://instagram.com" target="_blank">@in2fitnessstudio</a></p>
+          </div>
+
+          <div class="contact-info-block">
+            <h3><i class="fa-solid fa-share-nodes"></i> Follow Us</h3>
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+
+          <!-- Map embed -->
+          <div class="map-embed">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3760.8!2d72.8!3d19.46!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDI3JzM2LjAiTiA3MsKwNDgnMDAuMCJF!5e0!3m2!1sen!2sin!4v1699999999999!5m2!1sen!2sin"
+              allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              title="In2 Fitness Location Map">
+            </iframe>
+          </div>
+
+        </div>
+
+        <!-- Form -->
+        <div class="reveal-right">
+          <form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" placeholder="John" required />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" placeholder="Doe" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" />
+            </div>
+            <div class="form-group">
+              <label for="interest">I'm Interested In</label>
+              <select id="interest">
+                <option value="">Select a service...</option>
+                <option>Strength Training</option>
+                <option>Cardio Training</option>
+                <option>Weight Loss Program</option>
+                <option>Personal Training</option>
+                <option>Functional Training</option>
+                <option>Group Workout Sessions</option>
+                <option>Free Trial</option>
+                <option>Membership Plans</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" rows="4" placeholder="Tell us about your fitness goals..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+            <div class="form-success" id="formSuccess">
+              <i class="fa-solid fa-circle-check"></i>&nbsp; Thank you! We'll get back to you shortly.
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <span class="nav-logo"><span class="in2">In2</span> Fitness &amp; Studio</span>
+          <p class="footer-tagline">Empowering the people of Virar to live stronger, healthier, and more confident lives — one rep at a time.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#why">Why Choose Us</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#membership">Membership</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Programs -->
+        <div class="footer-col">
+          <h4>Programs</h4>
+          <ul>
+            <li><a href="#services">Strength Training</a></li>
+            <li><a href="#services">Cardio Training</a></li>
+            <li><a href="#services">Weight Loss</a></li>
+            <li><a href="#services">Personal Training</a></li>
+            <li><a href="#services">Functional Training</a></li>
+            <li><a href="#services">Group Sessions</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#">Global City, Yazoo Park</a></li>
+            <li><a href="#">1st Floor, Global Arcade</a></li>
+            <li><a href="#">Opp. Club One, Virar West</a></li>
+            <li><a href="#">Maharashtra 401303</a></li>
+            <li><a href="tel:+919XXXXXXXXX">+91 9X XXX XXXXX</a></li>
+          </ul>
+        </div>
+
+      </div><!-- /footer-grid -->
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 <span>In2 Fitness and Studio</span>. All rights reserved.</p>
+        <p class="footer-fitness-quote">No Pain · No Gain · All Gain</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       FLOATING BUTTONS
+  ============================================================ -->
+  <div class="fab-container">
+    <a href="https://wa.me/919XXXXXXXXX" class="fab-wa" target="_blank" aria-label="Chat on WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+    <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">
+      <i class="fa-solid fa-chevron-up"></i>
+    </button>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ---- Loading Screen ---- */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 1900);
+    });
+
+    /* ---- Navbar scroll behaviour ---- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+      document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+
+    /* ---- Mobile Hamburger ---- */
+    const ham     = document.getElementById('hamburger');
+    const drawer  = document.getElementById('navDrawer');
+    const overlay = document.getElementById('drawerOverlay');
+
+    ham.addEventListener('click', () => {
+      ham.classList.toggle('active');
+      drawer.classList.toggle('open');
+      overlay.classList.toggle('open');
+      document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+    });
+    overlay.addEventListener('click', closeDrawer);
+
+    function closeDrawer() {
+      ham.classList.remove('active');
+      drawer.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ---- Scroll-reveal using IntersectionObserver ---- */
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* ---- Testimonial Slider ---- */
+    const track     = document.getElementById('testiTrack');
+    const cards     = track.querySelectorAll('.testi-card');
+    const dotsWrap  = document.getElementById('testiDots');
+    const prevBtn   = document.getElementById('testiPrev');
+    const nextBtn   = document.getElementById('testiNext');
+
+    let current   = 0;
+    let perView   = window.innerWidth < 768 ? 1 : (window.innerWidth < 1024 ? 2 : 3);
+    let maxIndex  = Math.max(0, cards.length - perView);
+
+    /* Build dots */
+    function buildDots() {
+      dotsWrap.innerHTML = '';
+      const count = maxIndex + 1;
+      for (let i = 0; i < count; i++) {
+        const d = document.createElement('div');
+        d.className = 'testi-dot' + (i === 0 ? ' active' : '');
+        d.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(d);
+      }
+    }
+
+    function goTo(idx) {
+      current = Math.max(0, Math.min(idx, maxIndex));
+      const cardWidth = cards[0].offsetWidth + 24; // gap = 24px
+      track.style.transform = `translateX(-${current * cardWidth}px)`;
+      dotsWrap.querySelectorAll('.testi-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+
+    /* Auto-play */
+    let autoPlay = setInterval(() => goTo((current + 1) > maxIndex ? 0 : current + 1), 4500);
+    track.addEventListener('mouseenter', () => clearInterval(autoPlay));
+    track.addEventListener('mouseleave', () => { autoPlay = setInterval(() => goTo((current + 1) > maxIndex ? 0 : current + 1), 4500); });
+
+    /* Touch swipe on slider */
+    let touchStartX = 0;
+    track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend',   e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
+    });
+
+    /* Rebuild on resize */
+    window.addEventListener('resize', () => {
+      perView  = window.innerWidth < 768 ? 1 : (window.innerWidth < 1024 ? 2 : 3);
+      maxIndex = Math.max(0, cards.length - perView);
+      if (current > maxIndex) current = maxIndex;
+      buildDots();
+      goTo(current);
+    });
+
+    buildDots();
+
+    /* ---- Contact Form ---- */
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const successEl = document.getElementById('formSuccess');
+      successEl.style.display = 'block';
+      e.target.reset();
+      setTimeout(() => { successEl.style.display = 'none'; }, 5000);
+    }
+
+    /* ---- Animated counter for hero stats ---- */
+    function animateCounter(el, target, suffix) {
+      let start = 0;
+      const duration = 1800;
+      const step = target / (duration / 16);
+      const update = () => {
+        start = Math.min(start + step, target);
+        el.textContent = Math.floor(start) + suffix;
+        if (start < target) requestAnimationFrame(update);
+      };
+      update();
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target, 500, '+');
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+  </script>
+
+</body>
+</html>
